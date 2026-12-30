@@ -383,7 +383,7 @@
   <div class="grab"></div>
   <div class="sheet-head"><h3 id="loginTitle">دخول الأدمن</h3><button class="close-btn" onclick="closeSheets()">✕</button></div>
   <p class="hint" id="loginHint">الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.</p>
-  <div class="field"><label>اسم المستخدم</label><input id="admUsername" autocomplete="username" placeholder="مثال: jooo"></div>
+  <div class="field"><label>اسم المستخدم</label><input id="admUsername" autocomplete="username"></div>
   <div class="field"><label>الباسورد</label><input id="admPassword" type="password" autocomplete="current-password" placeholder="••••••••"></div>
   <div class="field" id="confirmField" style="display:none"><label>أكّد الباسورد</label><input id="admPassword2" type="password" autocomplete="new-password" placeholder="اكتبه تاني"></div>
   <button class="save-btn" id="loginBtn" onclick="adminLogin()">دخول لوحة التحكم</button>
@@ -393,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.6</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.7</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1165,7 +1165,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 5.6";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 5.7";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
