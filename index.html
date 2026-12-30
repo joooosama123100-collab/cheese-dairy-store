@@ -229,7 +229,8 @@
   .catalog-head span{color:var(--faint); font-size:12.5px}
   .catalog{display:flex; gap:14px; overflow-x:auto; padding:4px 2px 14px; scrollbar-width:none; scroll-snap-type:x mandatory}
   .catalog::-webkit-scrollbar{display:none}
-  .cat-card{flex:0 0 168px; scroll-snap-align:start; border:1px solid var(--line); border-radius:20px; padding:10px; background:#fff; box-shadow:0 8px 24px rgba(17,24,39,.06)}
+  .cat-card{flex:0 0 min(78%,340px); scroll-snap-align:start; border:none; border-radius:22px; padding:0; background:#fff; box-shadow:0 10px 28px rgba(17,24,39,.10); overflow:hidden; cursor:pointer}
+  .cat-card img{width:100%; aspect-ratio:16/10; object-fit:cover}
   .cat-card .card-img{border-radius:14px}
   .cat-card .card-name{font-size:14px}
   .cat-add{margin-top:10px; width:100%; background:var(--ink); color:#fff; font-weight:700; font-size:13px; padding:10px; border-radius:999px}
@@ -297,7 +298,6 @@
       <input id="searchInput" type="search" placeholder="ابحث عن منتج" oninput="render()">
     </div>
   </div>
-  <div class="catalog-head"><h2>كتالوج العروض</h2><span>اسكرول وشوف أكتر</span></div>
   <div class="catalog" id="catalog"></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="products"><div id="grid" style="display:contents"></div></div>
@@ -352,7 +352,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.4</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.5</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -611,19 +611,9 @@ function renderCatalog(){
   const el=$("catalog"); if(!el) return;
   const offers=PRODUCTS.filter(p=>p.old>p.price||p.badge);
   const list=(offers.length?offers:PRODUCTS).slice(0,10);
-  el.innerHTML=list.map(p=>{
-    const qty=cart[p.id]||0;
-    return `<article class="cat-card">
-      <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="card-badge">${p.badge}</span>`:(p.old>p.price?`<span class="card-badge">عرض</span>`:"")}</div>
-      <div class="card-body">
-        <span class="card-name">${p.name}</span>
-        <span class="card-unit">${p.unit}</span>
-        <div class="price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div>
-        ${qty===0?`<button class="cat-add" onclick="setQty(${p.id},1)">أضف إلى السلة</button>`
-        :`<div class="stepper"><button onclick="setQty(${p.id},${qty-1})">−</button><b>${qty}</b><button onclick="setQty(${p.id},${qty+1})">+</button></div>`}
-      </div>
-    </article>`;
-  }).join("");
+  el.innerHTML=list.map(p=>
+    `<article class="cat-card" onclick="setQty(${p.id},(cart[${p.id}]||0)+1)"><img src="${p.img}" alt="${p.name}" loading="lazy"></article>`
+  ).join("");
 }
 function filterCat(cat){
   activeCat = cat; renderChips(); render();
