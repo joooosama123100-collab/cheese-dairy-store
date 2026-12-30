@@ -352,7 +352,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.6</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.7</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -613,6 +613,22 @@ function renderCatalog(){
   el.innerHTML=MARKETING.map(src=>
     `<article class="cat-card"><img src="${src}" alt="" loading="lazy"></article>`
   ).join("");
+  startCatalogAuto(el);
+}
+let catalogTimer=null;
+function startCatalogAuto(el){
+  if(catalogTimer) return;
+  let paused=false;
+  ["touchstart","pointerdown","mouseenter"].forEach(ev=>el.addEventListener(ev,()=>paused=true,{passive:true}));
+  ["touchend","pointerup","mouseleave"].forEach(ev=>el.addEventListener(ev,()=>setTimeout(()=>paused=false,2500),{passive:true}));
+  catalogTimer=setInterval(()=>{
+    if(paused||document.hidden) return;
+    const card=el.querySelector(".cat-card"); if(!card) return;
+    const step=card.offsetWidth+14;
+    const max=el.scrollWidth-el.clientWidth;
+    if(Math.abs(el.scrollLeft)>=max-10) el.scrollTo({left:0,behavior:"smooth"});
+    else el.scrollBy({left:-step,behavior:"smooth"});
+  },3000);
 }
 function filterCat(cat){
   activeCat = cat; renderChips(); render();
