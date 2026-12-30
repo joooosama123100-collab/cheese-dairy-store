@@ -383,7 +383,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.2</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.3</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -550,8 +550,9 @@ const CONFIG = {
   demo: false,
   demoUsers: [],
   firebase: {
-    databaseURL: "",   // مثال: "https://my-shop-default-rtdb.europe-west1.firebasedatabase.app"
-    apiKey: ""         // مفتاح الويب من إعدادات مشروع Firebase
+    databaseURL: "https://cheese-dairy-store-default-rtdb.europe-west1.firebasedatabase.app",   // مثال: "https://my-shop-default-rtdb.europe-west1.firebasedatabase.app"
+    apiKey: "AIzaSyCEBEoGTmJlu2xJKHT4D_U8s1HLt60RjFs",
+    email: "admin@cheese-dairy-store.app"
   }
 };
 
@@ -889,6 +890,22 @@ async function fetchRemote(manual){
     if(manual) toast("تعذّر الاتصال بالسيرفر");
   }
 }
+async function firebaseSignIn(password){
+  if(!syncEnabled() || !FB.email) return false;
+  try{
+    const res=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.apiKey,{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:FB.email,password,returnSecureToken:true})
+    });
+    if(!res.ok) return false;
+    const data=await res.json();
+    localStorage.setItem("fbIdToken",data.idToken);
+    localStorage.setItem("fbRefreshToken",data.refreshToken);
+    localStorage.setItem("fbTokenExp",Date.now()+(+data.expiresIn-60)*1000);
+    setSyncStatus("متصل — تعديلاتك هتوصل للعملاء على طول.");
+    return true;
+  }catch(e){ return false; }
+}
 async function adminToken(){
   let token = localStorage.getItem("fbIdToken");
   const exp = +(localStorage.getItem("fbTokenExp") || 0);
@@ -1150,6 +1167,7 @@ async function adminLogin(){
     $("admPassword").value = "";
     closeSheets();
     openAdmin();
+    firebaseSignIn(password).then(ok=>{ if(ok) pushRemote(false); });
   }else{
     loginFails++;
     if(loginFails >= 5){
