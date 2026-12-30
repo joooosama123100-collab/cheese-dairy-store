@@ -393,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.2</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.3</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -559,6 +559,7 @@ const CONFIG = {
   /* حساب الأدمن المثبّت لنسخة العملاء: بيتملى من تصدير لوحة التحكم
      (اسم المستخدم + بصمة الباسورد، من غير الباسورد نفسه).
      لو فاضي، أول دخول للأدمن على الجهاز بينشئ الحساب. */
+  adminUsers: [],
   admin: {username:"jooo", salt:"568a567f66facb854dce673c", passwordHash:"c89e44a07dd7ca07e79f8602fbdb6d7e90839ee9d62839299f90c67e0ff58a57"},
   /* النسخة التجريبية: شاشة دخول بيوزرين (أدمن + مشتري).
      بتتفعل في بناء الـ demo بس، والنسخة العادية من غيرها. */
@@ -1179,6 +1180,8 @@ async function adminLogin(){
   let account = users.find(u=>u.username.toLowerCase() === username) || null;
   const baked = bakedAdmin();
   if(baked && baked.username.toLowerCase() === username) account = baked;
+  const bakedList = (CONFIG.adminUsers||[]).find(u=>u.username.toLowerCase()===username);
+  if(bakedList) account = bakedList;
   if(!users.length){
     // أول مرة: إنشاء حساب الأدمن على الجهاز
     if(username.length < 3){ toast("اسم المستخدم 3 حروف على الأقل"); return; }
@@ -1287,9 +1290,7 @@ function exportCredentials(){
   const users = adminUsers();
   const account = users.find(u=>u.username.toLowerCase() === currentAdminUsername.toLowerCase()) || users[0];
   if(!users.length){ toast("لسه مفيش حساب أدمن"); return; }
-  const text = JSON.stringify({
-    admin: {username: account.username, salt: account.salt || "", passwordHash: account.passwordHash}
-  }, null, 2);
+  const text = JSON.stringify({adminUsers: users.map(u=>({username:u.username,salt:u.salt||"",passwordHash:u.passwordHash}))}, null, 2);
   $("credBox").value = text;
   $("credBox").select();
   if(navigator.clipboard) navigator.clipboard.writeText(text).catch(()=>{});
