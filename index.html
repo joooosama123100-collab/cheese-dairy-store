@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>متجر الجبن والألبان</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111827">
 <style>
   :root{
     --ink:#111827; --muted:#6b7280; --faint:#9ca3af;
@@ -291,6 +293,9 @@
       <div class="shop-sub">منتجات طازة كل يوم</div>
     </div>
     <div class="header-actions">
+      <button class="icon-btn" id="installBtn" onclick="installApp()" aria-label="تنزيل التطبيق" title="تنزيل التطبيق على الموبايل">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+      </button>
       <button class="icon-btn" id="adminBtn" onclick="requestAdmin()" aria-label="دخول الأدمن" title="دخول الأدمن">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
       </button>
@@ -388,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.7</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.8</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1738,6 +1743,13 @@ function toast(msg){
   clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
 }
 
+let installPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(); installPrompt=e;});
+if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
+async function installApp(){
+  if(installPrompt){ installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; }
+  else toast("من قائمة المتصفح اختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
+}
 applyShopName(); renderChips(); render(); initDemo();
 fetchRemote(false);
 setInterval(()=>{ if(!document.hidden && !adminUnlocked) fetchRemote(false); }, 60000);
