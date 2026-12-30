@@ -270,6 +270,11 @@
   .qd-row .nm{flex:1; font-weight:600}
   .qd-row input{width:62px; border:1px solid var(--line); border-radius:10px; padding:9px 6px; text-align:center}
   .qd-row small{color:var(--faint); font-size:11px}
+
+  .admin-tabs{position:sticky; top:0; z-index:5; background:#fff; display:flex; gap:8px; overflow-x:auto; padding:14px 0 10px; scrollbar-width:none}
+  .admin-tabs::-webkit-scrollbar{display:none}
+  .admin-tabs button{flex:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:11px 18px; font-weight:700; font-size:13.5px; color:var(--muted)}
+  .admin-tabs button.active{background:var(--ink); border-color:var(--ink); color:#fff}
 </style>
 </head>
 <body>
@@ -383,11 +388,17 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.6</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.7</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
-    <div class="admin-card">
+    <div class="admin-tabs" id="adminTabs">
+      <button data-tab="storeCard" onclick="showAdminTab('storeCard')">بيانات المتجر</button>
+      <button data-tab="productsCard" onclick="showAdminTab('productsCard')">المنتجات</button>
+      <button data-tab="offersCard" onclick="showAdminTab('offersCard')">الباقات والخصومات</button>
+      <button data-tab="accountCard" onclick="showAdminTab('accountCard')">حساب الأدمن</button>
+    </div>
+    <div class="admin-card" id="storeCard">
       <h3>بيانات المتجر</h3>
       <div class="field"><label>اسم المتجر (هيظهر جنب اللوجو فوق)</label><input id="admShopName" placeholder="مثال: ألبان البركة"></div>
       <div class="field"><label>لوجو المتجر</label>
@@ -405,7 +416,7 @@
       <button class="dark-btn" onclick="saveAdminSettings()">حفظ بيانات المتجر</button>
     </div>
 
-    <div class="admin-card">
+    <div class="admin-card" id="productsCard">
       <h3>المنتجات</h3>
       <div class="sub">عدّل الأسعار والمنتجات، أو ضيف منتج جديد بصورته.</div>
       <div id="adminProducts"></div>
@@ -1282,6 +1293,13 @@ function exportCredentials(){
   toast("انسخ بيانات التثبيت وابعتها");
 }
 
+function showAdminTab(id){
+  ["storeCard","productsCard","offersCard","accountCard"].forEach(x=>{
+    const el=$(x); if(el) el.style.display = x===id ? "block" : "none";
+  });
+  document.querySelectorAll("#adminTabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+  $("adminView").scrollTop=0;
+}
 function openAdmin(){
   $("admShopName").value = shopName();
   $("admWhatsapp").value = whatsappNumber();
@@ -1303,6 +1321,7 @@ function openAdmin(){
   }
   fetchRemote(false);
   $("adminView").classList.add("show");
+  showAdminTab("productsCard");
   $("adminView").scrollTop = 0;
 }
 function closeAdmin(){
