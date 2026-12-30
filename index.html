@@ -208,14 +208,14 @@
 
   .phone-bar{max-width:1080px; margin:auto; padding:0 20px 14px; display:none}
   .phone-bar.show{display:block}
-  .phone-in{display:flex; align-items:center; gap:12px; background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:10px 14px}
+  .phone-in{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--soft); border:1px solid var(--line); border-radius:16px; padding:10px 14px}
   .phone-ic{width:38px; height:38px; border-radius:12px; background:var(--ink); color:#fff; display:grid; place-items:center; flex:none}
   .phone-ic svg{width:19px; height:19px}
   .phone-txt{min-width:0}
   .phone-txt small{display:block; color:var(--muted); font-size:11.5px; font-weight:600}
   .phone-txt b{font-size:16.5px; font-weight:800; letter-spacing:.4px; direction:ltr; unicode-bidi:embed}
-  .phone-actions{margin-inline-start:auto; display:flex; gap:8px; flex:none}
-  .phone-actions a{text-decoration:none; font-weight:700; font-size:13.5px; border-radius:999px; padding:10px 16px; display:inline-flex; align-items:center; justify-content:center; gap:7px; margin:0; width:auto; line-height:1}
+  .phone-actions{flex:1 1 100%; display:flex; gap:8px}
+  .phone-actions a{flex:1; text-decoration:none; font-weight:700; font-size:13.5px; border-radius:999px; padding:10px 16px; display:inline-flex; align-items:center; justify-content:center; gap:7px; margin:0; width:auto; line-height:1}
   .phone-actions a svg{width:16px; height:16px; flex:none}
   .call-btn{background:var(--ink); color:#fff}
   .wa-call-btn{background:#25d366; color:#fff}
@@ -324,7 +324,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.2</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.3</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
