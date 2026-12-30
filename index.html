@@ -383,7 +383,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.5</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.6</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -485,7 +485,7 @@
       </div>
     </div>
 
-    <div class="admin-card" id="syncCard">
+    <div class="admin-card" id="syncCard" style="display:none">
       <h3>المزامنة مع العملاء</h3>
       <div class="sub" id="syncStatus">جارٍ فحص حالة المزامنة…</div>
       <button class="light-btn" onclick="fetchRemote(true)">تحديث البيانات من السيرفر</button>
@@ -495,7 +495,7 @@
       <button class="light-btn" onclick="relinkSync()">ربط المزامنة بالباسورد الجديد</button>
     </div>
 
-    <div class="admin-card" id="exportCard">
+    <div class="admin-card" id="exportCard" style="display:none">
       <h3>نسخة العملاء</h3>
       <div class="sub">لو المزامنة مفعّلة، تعديلاتك بتوصل لكل العملاء تلقائياً. التصدير ده نسخة احتياطية من بياناتك تقدر تبعتها أو تحتفظ بيها.</div>
       <button class="light-btn" onclick="exportData()">تصدير بيانات المتجر</button>
@@ -1239,6 +1239,22 @@ async function changeCredentials(){
   localStorage.setItem("adminPassHash", updated.passwordHash);
   $("newUsername").value = $("newPassword").value = $("currentPassword").value = "";
   fillAccountInfo();
+  if(newPass && syncEnabled()){
+    const ok=await firebaseSignIn(current);
+    if(ok){
+      try{
+        const res=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+FB.apiKey,{
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({idToken:localStorage.getItem("fbIdToken"),password:newPass,returnSecureToken:true})
+        });
+        if(res.ok){ const d=await res.json();
+          localStorage.setItem("fbIdToken",d.idToken);
+          localStorage.setItem("fbRefreshToken",d.refreshToken);
+          localStorage.setItem("fbTokenExp",Date.now()+(+d.expiresIn-60)*1000);
+        }
+      }catch(e){}
+    }
+  }
   toast("تم حفظ بيانات الحساب");
 }
 
