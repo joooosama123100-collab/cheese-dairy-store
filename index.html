@@ -405,7 +405,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.0</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.1</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -438,7 +438,7 @@
       <div class="sub">عدّل الأسعار والمنتجات، أو ضيف منتج جديد بصورته.</div>
       <div id="adminProducts"></div>
       <button class="light-btn" onclick="newProduct()">+ إضافة منتج جديد</button>
-      <button class="light-btn" onclick="newBundle()">+ إضافة باقة بسعر واحد</button>
+      
 
       <div id="editor" style="display:none; margin-top:20px; border-top:1px solid var(--line); padding-top:6px">
         <div class="form-title" id="editorTitle">تعديل منتج</div>
@@ -1179,7 +1179,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.0";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.1";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
