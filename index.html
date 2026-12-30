@@ -254,9 +254,9 @@
   .bundle-item input[type=number]{width:64px; border:1px solid var(--line); border-radius:10px; padding:8px; text-align:center}
   .bundle-item .bp{margin-inline-start:auto; color:var(--muted); font-size:13px}
 
-  .offers-scroll{display:flex; gap:12px; overflow-x:auto; padding:6px 2px 14px; scrollbar-width:none}
+  .offers-scroll{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:6px 0 14px}
   .offers-scroll::-webkit-scrollbar{display:none}
-  .offer-pick{flex:0 0 128px; border:2px solid var(--line); border-radius:18px; padding:8px; background:#fff; text-align:center; cursor:pointer}
+  .offer-pick{ border:2px solid var(--line); border-radius:18px; padding:8px; background:#fff; text-align:center; cursor:pointer}
   .offer-pick.sel{border-color:var(--ink); box-shadow:0 8px 22px rgba(17,24,39,.10)}
   .offer-pick img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px}
   .offer-pick b{display:block; font-size:12.5px; margin:8px 0 2px}
@@ -383,7 +383,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.1</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.2</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -449,7 +449,7 @@
       <h3>الباقات وخصومات الكمية</h3>
       <div class="sub">كل العروض من مكان واحد، بهدوء وببساطة.</div>
       <div class="form-title">اعمل باقة جديدة</div>
-      <div class="hint">اسكرول واختار منتجات الباقة بالدوس عليها، وزوّد الكمية من كل منتج.</div>
+      <div class="hint">اختار منتجات الباقة بالدوس عليها، وزوّد الكمية من كل منتج.</div>
       <div class="offers-scroll" id="bundleScroll"></div>
       <div class="two-col">
         <div class="field"><label>اسم الباقة</label><input id="bundleName" placeholder="مثال: باقة الفطار"></div>
