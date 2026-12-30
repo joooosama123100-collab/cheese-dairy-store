@@ -393,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.4</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.5</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1155,7 +1155,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 5.5";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
