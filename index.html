@@ -383,7 +383,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.3</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.4</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -490,6 +490,7 @@
       <div class="sub" id="syncStatus">جارٍ فحص حالة المزامنة…</div>
       <button class="light-btn" onclick="fetchRemote(true)">تحديث البيانات من السيرفر</button>
       <button class="light-btn" onclick="pushRemote(true)">رفع بياناتي الحالية للسيرفر</button>
+      <button class="light-btn" onclick="relinkSync()">ربط المزامنة بالباسورد الجديد</button>
     </div>
 
     <div class="admin-card" id="exportCard">
@@ -905,6 +906,28 @@ async function firebaseSignIn(password){
     setSyncStatus("متصل — تعديلاتك هتوصل للعملاء على طول.");
     return true;
   }catch(e){ return false; }
+}
+async function relinkSync(){
+  const oldPass=prompt("اكتب باسورد المزامنة القديم (الأصلي اللي استلمته)");
+  if(!oldPass) return;
+  const newPass=prompt("اكتب باسورد الأدمن الحالي بتاعك");
+  if(!newPass) return;
+  const ok=await firebaseSignIn(oldPass);
+  if(!ok){ toast("باسورد المزامنة القديم مش صح"); return; }
+  const token=localStorage.getItem("fbIdToken");
+  try{
+    const res=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+FB.apiKey,{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({idToken:token,password:newPass,returnSecureToken:true})
+    });
+    if(!res.ok) throw new Error(res.status);
+    const data=await res.json();
+    localStorage.setItem("fbIdToken",data.idToken);
+    localStorage.setItem("fbRefreshToken",data.refreshToken);
+    localStorage.setItem("fbTokenExp",Date.now()+(+data.expiresIn-60)*1000);
+    toast("اتربطت المزامنة بالباسورد الجديد");
+    pushRemote(true);
+  }catch(e){ toast("ما عرفتش أربطها، جرّب تاني"); }
 }
 async function adminToken(){
   let token = localStorage.getItem("fbIdToken");
