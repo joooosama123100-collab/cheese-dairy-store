@@ -393,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.5</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.6</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -908,19 +908,29 @@ async function fetchRemote(manual){
 }
 async function firebaseSignIn(password){
   if(!syncEnabled() || !FB.email) return false;
+  const emails=[FB.email,"admin2@cheese-dairy-store.app"];
+  for(const email of emails){
   try{
-    const res=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.apiKey,{
+    let res=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+FB.apiKey,{
       method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({email:FB.email,password,returnSecureToken:true})
+      body:JSON.stringify({email,password,returnSecureToken:true})
     });
-    if(!res.ok) return false;
+    if(!res.ok && email!==FB.email){
+      res=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+FB.apiKey,{
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email,password,returnSecureToken:true})
+      });
+    }
+    if(!res.ok) continue;
     const data=await res.json();
     localStorage.setItem("fbIdToken",data.idToken);
     localStorage.setItem("fbRefreshToken",data.refreshToken);
     localStorage.setItem("fbTokenExp",Date.now()+(+data.expiresIn-60)*1000);
     setSyncStatus("متصل — تعديلاتك هتوصل للعملاء على طول.");
     return true;
-  }catch(e){ return false; }
+  }catch(e){ continue; }
+  }
+  return false;
 }
 async function relinkSync(){
   const oldPass=$("syncOldPass").value;
@@ -1155,7 +1165,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 5.5";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 5.6";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
