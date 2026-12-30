@@ -393,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.1</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 5.2</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1172,7 +1172,7 @@ async function adminLogin(){
     return;
   }
   const username = $("admUsername").value.trim().toLowerCase();
-  const password = $("admPassword").value;
+  const password = $("admPassword").value.trim();
   if(!username || !password){ toast("اكتب اسم المستخدم والباسورد"); return; }
 
   const users = adminUsers();
