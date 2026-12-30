@@ -219,9 +219,35 @@
   .phone-actions a svg{width:16px; height:16px; flex:none}
   .call-btn{background:var(--ink); color:#fff}
   .wa-call-btn{background:#25d366; color:#fff}
+
+  /* v3.4 white clean refresh */
+  .topbar{background:var(--ink); color:#fff; overflow:hidden; padding:8px 0; font-size:12.5px; font-weight:600}
+  .topbar-track{display:flex; gap:48px; width:max-content; animation:marquee 22s linear infinite; white-space:nowrap}
+  @keyframes marquee{from{transform:translateX(0)} to{transform:translateX(50%)}}
+  .catalog-head{display:flex; align-items:baseline; justify-content:space-between; margin:20px 2px 12px}
+  .catalog-head h2{margin:0; font-size:19px; font-weight:800}
+  .catalog-head span{color:var(--faint); font-size:12.5px}
+  .catalog{display:flex; gap:14px; overflow-x:auto; padding:4px 2px 14px; scrollbar-width:none; scroll-snap-type:x mandatory}
+  .catalog::-webkit-scrollbar{display:none}
+  .cat-card{flex:0 0 168px; scroll-snap-align:start; border:1px solid var(--line); border-radius:20px; padding:10px; background:#fff; box-shadow:0 8px 24px rgba(17,24,39,.06)}
+  .cat-card .card-img{border-radius:14px}
+  .cat-card .card-name{font-size:14px}
+  .cat-add{margin-top:10px; width:100%; background:var(--ink); color:#fff; font-weight:700; font-size:13px; padding:10px; border-radius:999px}
+  .chips{gap:18px; padding:10px 2px 6px; justify-content:flex-start}
+  .chip{border:none; background:none; padding:0; display:flex; flex-direction:column; align-items:center; gap:7px; font-size:12px; color:var(--muted)}
+  .chip .dot{width:56px; height:56px; border-radius:50%; background:var(--soft2); display:grid; place-items:center; border:2px solid transparent; transition:.15s}
+  .chip .dot svg{width:24px; height:24px; color:var(--ink)}
+  .chip.active{background:none; color:var(--ink)}
+  .chip.active .dot{background:var(--ink); border-color:var(--ink)}
+  .chip.active .dot svg{color:#fff}
+  .card{border:1px solid var(--line); border-radius:20px; padding:10px; background:#fff; box-shadow:0 8px 24px rgba(17,24,39,.05)}
+  .card-img{border-radius:14px}
+  .card-badge{background:var(--ink); color:#fff}
+  .toolbar{top:69px}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="topbar-track" id="topbarTrack"></div></div>
 
 <header>
   <div class="header-in">
@@ -270,8 +296,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input id="searchInput" type="search" placeholder="ابحث عن منتج" oninput="render()">
     </div>
-    <div class="chips" id="chips"></div>
   </div>
+  <div class="catalog-head"><h2>كتالوج العروض</h2><span>اسكرول وشوف أكتر</span></div>
+  <div class="catalog" id="catalog"></div>
+  <div class="chips" id="chips"></div>
   <div class="grid" id="products"><div id="grid" style="display:contents"></div></div>
 </div>
 
@@ -324,7 +352,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.3</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 3.4</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -512,6 +540,8 @@ function applyShopName(){
   document.title = shopName();
   applyLogo();
   applyPhone();
+  const tb=$("topbarTrack");
+  if(tb){ const msg=`توصيل مجاني للطلبات فوق ${money(freeFromVal())} · منتجات طازة كل يوم · الدفع عند الاستلام`; tb.innerHTML=Array(4).fill(`<span>${msg}</span>`).join(""); }
 }
 function displayPhone(num){
   const digits = String(num || "").replace(/\D/g, "");
@@ -565,10 +595,35 @@ function removeLogo(){
   toast("رجع اللوجو الافتراضي");
 }
 
+const CAT_ICONS={
+  "الكل":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  "جبن":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17 20 8v9H3z"/><circle cx="15.5" cy="13.5" r="1.4"/></svg>',
+  "ألبان":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 3h6v3l2 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3z"/><path d="M7 13h10"/></svg>',
+  "زبدة وسمن":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 15h16v4H4z"/><path d="M6 15l2-5h8l2 5"/></svg>',
+  "عروض":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>'
+};
 function renderChips(){
   $("chips").innerHTML = CATS.map(c =>
-    `<button class="chip ${c===activeCat?'active':''}" onclick="filterCat('${c}')">${c}</button>`
+    `<button class="chip ${c===activeCat?'active':''}" onclick="filterCat('${c}')"><span class="dot">${CAT_ICONS[c]||CAT_ICONS["الكل"]}</span>${c}</button>`
   ).join("");
+}
+function renderCatalog(){
+  const el=$("catalog"); if(!el) return;
+  const offers=PRODUCTS.filter(p=>p.old>p.price||p.badge);
+  const list=(offers.length?offers:PRODUCTS).slice(0,10);
+  el.innerHTML=list.map(p=>{
+    const qty=cart[p.id]||0;
+    return `<article class="cat-card">
+      <div class="card-img"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.badge?`<span class="card-badge">${p.badge}</span>`:(p.old>p.price?`<span class="card-badge">عرض</span>`:"")}</div>
+      <div class="card-body">
+        <span class="card-name">${p.name}</span>
+        <span class="card-unit">${p.unit}</span>
+        <div class="price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div>
+        ${qty===0?`<button class="cat-add" onclick="setQty(${p.id},1)">أضف إلى السلة</button>`
+        :`<div class="stepper"><button onclick="setQty(${p.id},${qty-1})">−</button><b>${qty}</b><button onclick="setQty(${p.id},${qty+1})">+</button></div>`}
+      </div>
+    </article>`;
+  }).join("");
 }
 function filterCat(cat){
   activeCat = cat; renderChips(); render();
@@ -603,6 +658,7 @@ function render(){
   }).join("")
   : `<div class="empty">لا توجد منتجات مطابقة لبحثك<br>جرّب كلمة أخرى أو غيّر القسم</div>`;
   renderCartBar();
+  renderCatalog();
 }
 
 function cartEntries(){ return Object.entries(cart).filter(([,q])=>q>0).map(([id,q])=>({p:byId(+id), qty:q})); }
