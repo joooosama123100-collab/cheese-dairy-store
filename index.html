@@ -383,7 +383,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.4</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.5</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -490,6 +490,8 @@
       <div class="sub" id="syncStatus">جارٍ فحص حالة المزامنة…</div>
       <button class="light-btn" onclick="fetchRemote(true)">تحديث البيانات من السيرفر</button>
       <button class="light-btn" onclick="pushRemote(true)">رفع بياناتي الحالية للسيرفر</button>
+      <div class="field"><label>باسورد المزامنة القديم (الأصلي)</label><input id="syncOldPass" type="password"></div>
+      <div class="field"><label>باسورد الأدمن الحالي الجديد</label><input id="syncNewPass" type="password"></div>
       <button class="light-btn" onclick="relinkSync()">ربط المزامنة بالباسورد الجديد</button>
     </div>
 
@@ -908,10 +910,9 @@ async function firebaseSignIn(password){
   }catch(e){ return false; }
 }
 async function relinkSync(){
-  const oldPass=prompt("اكتب باسورد المزامنة القديم (الأصلي اللي استلمته)");
-  if(!oldPass) return;
-  const newPass=prompt("اكتب باسورد الأدمن الحالي بتاعك");
-  if(!newPass) return;
+  const oldPass=$("syncOldPass").value;
+  const newPass=$("syncNewPass").value;
+  if(!oldPass||!newPass){ toast("اكتب الباسورد القديم والجديد"); return; }
   const ok=await firebaseSignIn(oldPass);
   if(!ok){ toast("باسورد المزامنة القديم مش صح"); return; }
   const token=localStorage.getItem("fbIdToken");
