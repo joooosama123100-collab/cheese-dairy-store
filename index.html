@@ -393,7 +393,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.8</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 4.9</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1180,7 +1180,7 @@ async function adminLogin(){
   if(!username || !password){ toast("اكتب اسم المستخدم والباسورد"); return; }
 
   const users = adminUsers();
-  const account = users.find(u=>u.username.toLowerCase() === username) || null;
+  const account = users.find(u=>u.username.toLowerCase() === currentAdminUsername.toLowerCase()) || users[0];
   if(!users.length){
     // أول مرة: إنشاء حساب الأدمن على الجهاز
     if(username.length < 3){ toast("اسم المستخدم 3 حروف على الأقل"); return; }
@@ -1281,13 +1281,13 @@ function fillAccountInfo(){
     el.textContent = "اسم المستخدم الحالي: " + account.username +
       " — تقدر تغيّر الاسم والباسورد من هنا عادي.";
     const exp = $("exportCred");
-    if(exp) exp.style.display = bakedAdmin() ? "none" : "";
+    if(exp) exp.style.display = "";
     renderAdminUsers();
   }
 }
 function exportCredentials(){
   const users = adminUsers();
-  const account = users.find(u=>u.username.toLowerCase() === username) || null;
+  const account = users.find(u=>u.username.toLowerCase() === currentAdminUsername.toLowerCase()) || users[0];
   if(!users.length){ toast("لسه مفيش حساب أدمن"); return; }
   const text = JSON.stringify({
     admin: {username: account.username, salt: account.salt || "", passwordHash: account.passwordHash}
