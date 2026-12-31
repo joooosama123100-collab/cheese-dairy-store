@@ -54,7 +54,7 @@
   .hero-meta span{font-size:12px; color:var(--muted)}
 
   /* Toolbar */
-  .toolbar{position:sticky; top:69px; z-index:30; background:#fff; padding:16px 0 8px}
+  .toolbar{position:sticky; top:186px; z-index:30; background:#fff; padding:16px 0 8px}
   .search{display:flex; align-items:center; gap:10px; background:var(--soft2); border-radius:999px; padding:0 18px}
   .search svg{width:18px; height:18px; color:var(--faint); flex:none}
   .search input{flex:1; border:none; outline:none; padding:14px 0; font-size:14.5px; background:transparent}
@@ -246,8 +246,8 @@
   .card{border:1px solid var(--line); border-radius:20px; padding:10px; background:#fff; box-shadow:0 8px 24px rgba(17,24,39,.05)}
   .card-img{border-radius:14px}
   .card-badge{background:var(--ink); color:#fff}
-  #products{scroll-margin-top:250px; padding-top:6px}
-  .toolbar{top:69px}
+  #products{scroll-margin-top:370px; padding-top:6px}
+  .toolbar{top:186px}
 
   .detail-img{width:100%; aspect-ratio:4/3; object-fit:contain; background:#fff; border-radius:20px}
   .detail-name{font-size:22px; font-weight:800; margin:16px 0 4px}
@@ -406,7 +406,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.3</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.4</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1180,7 +1180,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.3";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.4";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
