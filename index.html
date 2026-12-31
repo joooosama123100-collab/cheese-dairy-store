@@ -1782,6 +1782,8 @@ async function installApp(){
   else toast("من قائمة المتصفح اختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
 }
 applyShopName(); renderChips(); render(); initDemo();
+function fixToolbarTop(){var h=document.querySelector("header"),t=document.querySelector(".toolbar"); if(h&&t){t.style.top=h.offsetHeight+"px";}}
+fixToolbarTop(); window.addEventListener("resize",fixToolbarTop); setTimeout(fixToolbarTop,500);
 fetchRemote(false);
 setInterval(()=>{ if(!document.hidden && !adminUnlocked) fetchRemote(false); }, 60000);
 document.addEventListener("visibilitychange", ()=>{
