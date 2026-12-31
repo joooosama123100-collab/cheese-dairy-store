@@ -246,6 +246,7 @@
   .card{border:1px solid var(--line); border-radius:20px; padding:10px; background:#fff; box-shadow:0 8px 24px rgba(17,24,39,.05)}
   .card-img{border-radius:14px}
   .card-badge{background:var(--ink); color:#fff}
+  #products{scroll-margin-top:250px; padding-top:6px}
   .toolbar{top:69px}
 
   .detail-img{width:100%; aspect-ratio:4/3; object-fit:contain; background:#fff; border-radius:20px}
@@ -405,7 +406,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.1</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.2</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1179,7 +1180,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.1";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.2";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
