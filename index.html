@@ -406,7 +406,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 7.1</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 7.2</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -1180,7 +1180,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 7.1";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 7.2";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
@@ -1778,8 +1778,15 @@ let installPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault(); installPrompt=e;});
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); }
 async function installApp(){
-  if(installPrompt){ installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; }
-  else toast("من قائمة المتصفح اختار: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية");
+  toast("جاري تنزيل تطبيق Karawia...");
+  try{
+    const txt = await (await fetch("karawia-apk.txt")).text();
+    const bin = atob(txt.trim()); const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
+    const a=document.createElement("a"); a.href=url; a.download="Karawia.apk"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }catch(e){ toast("حصلت مشكلة في التنزيل، جرب تاني"); }
 }
 applyShopName(); renderChips(); render(); initDemo();
 function fixToolbarTop(){var h=document.querySelector("header"),t=document.querySelector(".toolbar"); if(h&&t){t.style.top=h.offsetHeight+"px";}}
