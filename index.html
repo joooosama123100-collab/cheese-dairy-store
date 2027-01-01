@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>متجر الجبن والألبان</title>
+<title>Karawia</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#111827">
 <style>
@@ -297,7 +297,7 @@
       <svg id="logoSvg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17 20 8v9H3z"/><circle cx="15.5" cy="13.5" r="1.4" fill="#fff" stroke="none"/><circle cx="9" cy="15" r="1" fill="#fff" stroke="none"/></svg>
     </div>
     <div>
-      <div class="shop-name" id="shopNameLabel">متجر الجبن والألبان</div>
+      <div class="shop-name" id="shopNameLabel">Karawia</div>
       <div class="shop-sub">منتجات طازة كل يوم</div>
     </div>
     <div class="header-actions">
@@ -345,7 +345,7 @@
   <div class="catalog" id="catalog"></div>
   <div class="grid" id="products"><div id="grid" style="display:contents"></div></div>
   <footer class="store-footer">
-    <b id="footerShop">متجر الجبن والألبان</b><br>
+    <b id="footerShop">Karawia</b><br>
     منتجات طازة كل يوم · الدفع عند الاستلام<br>
     <span id="footerDelivery"></span>
   </footer>
@@ -406,7 +406,7 @@
 <div class="admin-view" id="adminView">
   <div class="admin-in">
     <div class="admin-head">
-      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.6</span></div>
+      <div><h2>لوحة تحكم المتجر</h2><span>دي شاشة الأدمن — المشتري مش بيشوفها · إصدار 6.7</span></div>
       <button class="exit-btn" onclick="closeAdmin()">خروج</button>
     </div>
 
@@ -541,7 +541,7 @@
     <div class="demo-logo">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 17 20 8v9H3z"/><circle cx="15.5" cy="13.5" r="1.4" fill="#fff" stroke="none"/><circle cx="9" cy="15" r="1" fill="#fff" stroke="none"/></svg>
     </div>
-    <h1 id="demoShopName">متجر الجبن والألبان</h1>
+    <h1 id="demoShopName">Karawia</h1>
     <p class="sub">سجّل دخولك عشان تجرّب التطبيق</p>
     <span class="demo-badge">نسخة تجريبية</span>
     <div class="field"><label>اسم المستخدم</label><input id="demoUsername" autocomplete="username" placeholder="admin أو demo"></div>
@@ -562,7 +562,7 @@
    في النسخة النهائية للعملاء، الرقم والاسم بيتحطوا هنا ثابتين
    وزر الإعدادات بيتلغي. */
 const CONFIG = {
-  shopName: "متجر الجبن والألبان",
+  shopName: "Karawia",
   whatsappNumber: "",          // مثال: "201012345678"
   deliveryFee: 30,
   freeDeliveryFrom: 500,
@@ -884,7 +884,7 @@ function storeSnapshot(){
 function applySnapshot(data){
   if(!data || !Array.isArray(data.products) || !data.products.length) return false;
   PRODUCTS = data.products.map(resolveProduct);
-  if(data.shopName) localStorage.setItem("shopName", data.shopName);
+  if(data.shopName && data.shopName!=="متجر الجبن والألبان") localStorage.setItem("shopName", data.shopName);
   if(data.shopLogo) localStorage.setItem("shopLogo", data.shopLogo);
   if(data.whatsappNumber) localStorage.setItem("whatsappNumber", data.whatsappNumber);
   if(data.deliveryFee != null) localStorage.setItem("deliveryFee", data.deliveryFee);
@@ -1180,7 +1180,7 @@ function requestAdmin(){
   }
   if(adminUnlocked){ openAdmin(); return; }
   const setup = !adminAccount();
-  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.6";
+  $("loginTitle").textContent = setup ? "إنشاء حساب الأدمن" : "دخول الأدمن · إصدار 6.7";
   $("loginHint").textContent = setup
     ? "دي أول مرة تدخل الأدمن على الجهاز ده. اعمل اسم مستخدم وباسورد ليك انت بس، وهتدخل بيهم كل مرة بعد كده."
     : "الصفحة دي لصاحب المتجر بس. اكتب اسم المستخدم والباسورد عشان تدخل لوحة التحكم.";
