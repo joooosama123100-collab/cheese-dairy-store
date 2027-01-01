@@ -633,7 +633,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c =>
 const money = n => n.toLocaleString("ar-EG") + " " + CONFIG.currency;
 const byId = id => PRODUCTS.find(p => p.id === id);
 
-function shopName(){ return localStorage.getItem("shopName") || CONFIG.shopName; }
+function shopName(){ var n=localStorage.getItem("shopName"); if(n==="متجر الجبن والألبان"){n="Karawia"; localStorage.setItem("shopName",n);} return n || CONFIG.shopName; }
 function whatsappNumber(){ return localStorage.getItem("whatsappNumber") || CONFIG.whatsappNumber; }
 function deliveryFeeVal(){ const v = localStorage.getItem("deliveryFee"); return v===null ? CONFIG.deliveryFee : +v; }
 function freeFromVal(){ const v = localStorage.getItem("freeDeliveryFrom"); return v===null ? CONFIG.freeDeliveryFrom : +v; }
